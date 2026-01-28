@@ -2,7 +2,7 @@ import { $ } from "@david/dax";
 import { assertArrayIncludes, assertEquals, assertLessOrEqual } from "@std/assert";
 import { disposeableLock, lock, unlock } from "../src/mod.ts";
 
-Deno.test("basic lock & unlock", { sanitizeResources: false }, async () => {
+Deno.test("basic lock & unlock", async () => {
   // Create the lease
   await lock("MyLock1");
 
@@ -19,7 +19,7 @@ Deno.test("basic lock & unlock", { sanitizeResources: false }, async () => {
   assertEquals(notFound, `Error from server (NotFound): leases.coordination.k8s.io "my-lock-1" not found`);
 });
 
-Deno.test("lock should wait", { sanitizeResources: false }, async () => {
+Deno.test("lock should wait", async () => {
   // Create a lock
   await lock("MyLock2");
 
@@ -49,7 +49,7 @@ async function doSomeWork(instance: string) {
   runningWorkers.pop();
 }
 
-Deno.test("disposeable lock should prevent concurrent running", { sanitizeResources: false }, async () => {
+Deno.test("disposeable lock should prevent concurrent running", async () => {
   const completedJobs: string[] = [];
   const jobs = Promise.all([doSomeWork("foo"), doSomeWork("bar")]);
   const job = (async () => {

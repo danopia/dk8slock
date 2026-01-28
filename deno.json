@@ -11,8 +11,8 @@
     ]
   },
   "imports": {
-    "@cloudydeno/kubernetes-apis": "jsr:@cloudydeno/kubernetes-apis@^0.5.2",
-    "@cloudydeno/kubernetes-client": "jsr:@cloudydeno/kubernetes-client@^0.7.3",
+    "@cloudydeno/kubernetes-apis": "jsr:@cloudydeno/kubernetes-apis@^0.7.0",
+    "@cloudydeno/kubernetes-client": "jsr:@cloudydeno/kubernetes-client@^0.8.1",
     "@david/dax": "jsr:@david/dax@^0.42.0",
     "@deno/dnt": "jsr:@deno/dnt@^0.41.3",
     "@kubernetes/client-node": "npm:@kubernetes/client-node@^1.0.0",

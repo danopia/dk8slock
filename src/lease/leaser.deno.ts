@@ -1,19 +1,24 @@
 import type { Lease, Leaser } from "./leaser.ts";
 import { kebabCase } from "@mesqueeb/case-anything";
-import { autoDetectClient } from "@cloudydeno/kubernetes-client";
+import { autoDetectClient, type RestClient } from "@cloudydeno/kubernetes-client";
 import { MicroTime } from "@cloudydeno/kubernetes-apis/common.ts";
 import { CoordinationV1Api } from "@cloudydeno/kubernetes-apis/coordination.k8s.io/v1";
 import type { CoordinationV1NamespacedApi } from "@cloudydeno/kubernetes-apis/coordination.k8s.io/v1";
 
-export class K8sLeaser implements Leaser {
+export class K8sLeaser implements Leaser, AsyncDisposable {
+  #rawClient: Promise<RestClient>;
   #client: Promise<CoordinationV1NamespacedApi>;
 
   constructor(namespace?: string) {
+    const rawClient = this.#rawClient = autoDetectClient();
     this.#client = (async () => {
-      const client = await autoDetectClient();
+      const client = await rawClient;
       return new CoordinationV1Api(client)
         .namespace(namespace ?? client.defaultNamespace ?? "default");
     })();
+  }
+  async [Symbol.asyncDispose](): Promise<void> {
+    (await this.#rawClient).close?.();
   }
 
   async getLease(

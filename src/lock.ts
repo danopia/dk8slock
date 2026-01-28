@@ -9,7 +9,7 @@ import type { LockOptions } from "./options.ts";
  * or is canceled via a provided `AbortSignal`.
  */
 export async function lock(name: string, options?: LockOptions) {
-  const leaser = new K8sLeaser(options?.namespace);
+  await using leaser = new K8sLeaser(options?.namespace);
 
   while (true) {
     if (options?.abortSignal && options?.abortSignal.aborted) break;
