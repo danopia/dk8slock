@@ -2,7 +2,7 @@ import type { Lease, Leaser } from "./leaser.ts";
 import { kebabCase } from "@mesqueeb/case-anything";
 import { CoordinationV1Api, KubeConfig, V1MicroTime } from "@kubernetes/client-node";
 
-export class K8sLeaser implements Leaser {
+export class K8sLeaser implements Leaser, AsyncDisposable {
   #kubeConfig: KubeConfig;
   #client: CoordinationV1Api;
   #namespace: string;
@@ -14,6 +14,9 @@ export class K8sLeaser implements Leaser {
     this.#namespace = namespace ??
       this.#kubeConfig.getContextObject(this.#kubeConfig.getCurrentContext())?.namespace ??
       "default";
+  }
+  async [Symbol.asyncDispose](): Promise<void> {
+    // Seemingly nothing to clean up in @kubernetes/client-node
   }
 
   async getLease(
