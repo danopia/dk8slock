@@ -31,14 +31,3 @@ Install the node package with your favorite package manager.\
 `npm install @brad-jones/dk8slock`
 
 _NB: Don't attempt to use the [JSR](https://jsr.io) package with Node.js it will not work!_
-
-## Known Issues
-
-- `@cloudydeno/kubernetes-client` leaks resources, it doesn't seem to close HttpClients.
-
-  ```
-  error: Leaks detected:
-  - An HTTP client was created during the test, but not closed during the test. Close the HTTP client by calling `httpClient.close()`.
-  ```
-
-  Hence why our tests currently set `sanitizeResources: false`
